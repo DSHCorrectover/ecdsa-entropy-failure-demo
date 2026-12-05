@@ -1,0 +1,60 @@
+name: verify
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Self-test + deterministic demo (published to job summary)
+        run: |
+          python3 ecdsa_entropy_demo.py --vectors | tee demo-output.txt
+          {
+            echo "## Deterministic demo output"
+            echo ""
+            echo "Every value below is reproducible with \`python3 ecdsa_entropy_demo.py --vectors\`."
+            echo "No mainnet key, no third-party wallet, nothing with funds."
+            echo ""
+            echo '```'
+            cat demo-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Regression tests
+        run: pytest -v test_vectors.py
+
+      - name: Fresh-random demo (proves the live path still works)
+        run: python3 ecdsa_entropy_demo.py
+
+      - name: Cost analysis (Demo C + D)
+        run: python3 ecdsa_entropy_demo.py --cost | tee -a demo-output.txt
+
+      - name: Upload output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-output
+          path: demo-output.txt
+          if-no-files-found: warn

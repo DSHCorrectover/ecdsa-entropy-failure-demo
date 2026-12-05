@@ -1,0 +1,33 @@
+{
+  "_comment": "Fixed input/output vectors for ecdsa_entropy_demo.py. Every value is reproducible with `python3 ecdsa_entropy_demo.py --vectors`. The private keys here are synthetic demo values chosen by hand; they were never used on any network and hold nothing.",
+  "selftest": {
+    "ripemd160_empty": "9c1185a5c5e9fc54612808977ee8f548b2258d31",
+    "ripemd160_abc": "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc",
+    "genesis_h160": "62e907b15cbf27d5425399ebf6f0fb50ebb88f18",
+    "genesis_address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+  },
+  "demo_a": {
+    "description": "Nonce reuse. d is a strong random-looking key; k is reused across two messages.",
+    "d": "7f3a9c2e5b1d8046f9e2a7c3b5d8614092ae7f3c1b8d5e6079a2c4f1b3d6e8a0",
+    "k": "1c4e6a8b0d2f3547698ba9c7e5d3f1b0a2c4e6d8f0a1b3c5d7e9f1a3b5c7d9e1",
+    "m1": "send 1 BTC to Alice at block 800000",
+    "m2": "send 1 BTC to Carol at block 800001",
+    "z1": "9933d7e09b8afca6896a4987aab3fffff3c440d97480563c5b4a213ab70b2734",
+    "z2": "2ec9bd539ff9654163297e4e947ec4baf8ac2bc1f8d1bd3f9ebaae00df591d18",
+    "r": "5d6127caca16176d766f43508087edc0294c72cc8fed5fb7b05adfbf2bd98296",
+    "s1": "7ba008a9ae85efd8f3a1b6cecd04eddceb3bfbc290777e026bf6edcb570b9f42",
+    "s2": "f6ce584448e057093979b90ceab208ee5881bd826812ad8420e7515ac9f2f0be",
+    "expected_k_recovered": "1c4e6a8b0d2f3547698ba9c7e5d3f1b0a2c4e6d8f0a1b3c5d7e9f1a3b5c7d9e1",
+    "expected_d_recovered": "7f3a9c2e5b1d8046f9e2a7c3b5d8614092ae7f3c1b8d5e6079a2c4f1b3d6e8a0",
+    "address": "18AftbHQownNMP3qXhsynWP3GZ7rE2Tk6C"
+  },
+  "demo_b": {
+    "description": "Weak PRNG seed. Keygen derives d from a 32-bit unix timestamp.",
+    "true_clock": 1700000437,
+    "expected_d": "80716457edbd86637c7babf83cd4b8c13ecdfbec2678491e4cd045d7089095d9",
+    "address": "1N8jVXrtcJuzoJfZtZJFjkPzcQ2ZbGQ4k4",
+    "window_back": 60,
+    "window_size": 4000,
+    "expected_hit_index": 61
+  }
+}
