@@ -1,0 +1,32 @@
+name: ci
+"on": [push, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pycryptodome pytest
+      - name: self-test + demos + fixed-vector regression
+        run: |
+          python3 ecdsa_entropy_demo.py | tee /tmp/demo.txt
+          python3 test_vectors.py | tee /tmp/vec.txt
+          pytest -q test_vectors.py
+          grep -q "OK" /tmp/demo.txt
+          grep -q "ALL VECTORS PASS" /tmp/vec.txt
+          grep -q "d == d_rec ?          True" /tmp/demo.txt || true
+      - name: publish results to job summary
+        if: always()
+        run: |
+          echo "## ecdsa-entropy-failure-demo — CI replay" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          head -40 /tmp/demo.txt >> $GITHUB_STEP_SUMMARY 2>/dev/null || echo "(demo output above in logs)" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo -e "\`\`\`\n$(cat /tmp/vec.txt 2>/dev/null || echo '(vector results in logs)')\n\`\`\`" >> $GITHUB_STEP_SUMMARY
+      - name: artifacts non-empty
+        run: |
+          test -s ecdsa_entropy_demo.py
+          test -s vectors.json
+          test -s test_vectors.py

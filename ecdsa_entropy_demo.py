@@ -128,14 +128,14 @@ def self_test():
 
 # --- Demo A: nonce reuse ---------------------------------------------------
 
-def demo_a():
+def demo_a(fix_d=None, fix_k=None, quiet=False):
     print("=" * 76)
     print("DEMO A   ECDSA nonce(k) reuse  ->  private key recovery")
     print("=" * 76)
 
     # The private key here is NOT weak. It is uniform 256-bit randomness.
     # The bug is entirely in the signer reusing k.
-    d = int.from_bytes(os.urandom(32), "big") % N
+    d = fix_d if fix_d is not None else int.from_bytes(os.urandom(32), "big") % N
     pub, addr = addr_of(d)
 
     print("victim private key d  = %064x" % d)
@@ -143,7 +143,7 @@ def demo_a():
     print("victim address        = %s" % addr)
     print()
 
-    k = int.from_bytes(os.urandom(32), "big") % N   # the reused nonce
+    k = fix_k if fix_k is not None else int.from_bytes(os.urandom(32), "big") % N   # the reused nonce
     m1 = b"send 1 BTC to Alice at block 800000"
     m2 = b"send 1 BTC to Carol at block 800001"
     z1, z2 = z_of(m1), z_of(m2)

@@ -1,0 +1,24 @@
+{
+ "demo_a": {
+  "fix_d": "0xd4e59db79144065c36145ca0152b41a5df42fdb79ad5f9be481b81c7a99b5b07",
+  "fix_k": "0x316c7630512eea2c9148209c28e14ce8cdf9996c57537fa442517f15daa47470",
+  "m1": "send 1 BTC to Alice at block 800000",
+  "m2": "send 1 BTC to Carol at block 800001",
+  "r1": "0xa9222b0b72b7093c49521cc8124941d241b7460d5996c843791d2e90e9d61dfa",
+  "s1": "0xaa330056dc0e434836d8e8b23fb9189a0f05a87491e8baad93dd63304c4dd15e",
+  "r2": "0xa9222b0b72b7093c49521cc8124941d241b7460d5996c843791d2e90e9d61dfa",
+  "s2": "0xa3f7225b12b20bc50f471d435eeae5793dbf0224db230a404a59b538fa1a3eca",
+  "r1_eq_r2": true,
+  "k_rec": "0x316c7630512eea2c9148209c28e14ce8cdf9996c57537fa442517f15daa47470",
+  "d_rec": "0xd4e59db79144065c36145ca0152b41a5df42fdb79ad5f9be481b81c7a99b5b07",
+  "d_eq_d_rec": true,
+  "addr": "14nhYECrHbnXJ7ABJq7K8Zb8MXbcUuQ5Hh",
+  "addr_rec": "14nhYECrHbnXJ7ABJq7K8Zb8MXbcUuQ5Hh",
+  "addr_match": true
+ },
+ "demo_b": {
+  "true_clock": 1700000437,
+  "true_d": "0x80716457edbd86637c7babf83cd4b8c13ecdfbec2678491e4cd045d7089095d9",
+  "target_addr": "1N8jVXrtcJuzoJfZtZJFjkPzcQ2ZbGQ4k4"
+ }
+}
