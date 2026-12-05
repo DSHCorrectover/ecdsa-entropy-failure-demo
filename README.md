@@ -107,3 +107,7 @@ That distinction is the whole point of this repository. "The curve is broken" an
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+## Regression & CI
+`vectors.json` pins the complete deterministic demo path (fixed key/nonce -> signatures -> recovered key -> address re-derivation). `pytest -q test_vectors.py` verifies all fields; GitHub Actions replays everything on every push and publishes the output to the job summary — you do not need to install anything to check the numbers.
